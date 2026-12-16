@@ -13,6 +13,7 @@ const blank = () => ({title:'',url:'',cards:Array.from({length:4},() => ({
   id:crypto.randomUUID(),background:'#f4f3df',items:[]
 }))});
 let deck, cardIndex = 0, chosen;
+let motion = [];
 const card = () => deck.cards[cardIndex];
 const selected = () => card().items.find((item) => item.id === chosen);
 const limit = (value,min,max) => Math.round(Math.min(max,Math.max(min,value)));
@@ -134,6 +135,7 @@ function sync(){
   if(text)for(const [key,id] of [['text','copy'],['font','font'],['size','size'],['color','color'],['align','align']])get(id).value=item[key];
 }
 function choose(id){
+  if(id)stopMotion();
   chosen=id;
   for(const node of stage.children){
     const active=node.dataset.item===id;
@@ -144,6 +146,7 @@ function choose(id){
 }
 function scale(){stage.style.transform='scale('+viewport.clientWidth/1080+')';}
 function render(){
+  stopMotion();
   get('article-title').value=deck.title;
   get('article-url').value=deck.url;
   get('background').value=card().background;
@@ -220,6 +223,36 @@ async function exportPng(){
     message(number+'장 PNG를 보관했고 다운로드를 시작했습니다.');
   } finally {copy.remove();}
 }
+function stopMotion(){
+  for(const animation of motion)animation.cancel();
+  motion=[];
+}
+function playMotion(){
+  stopMotion();
+  if(!card().items.length){message('글자나 이미지를 올린 뒤 움직임을 재생하세요.');return;}
+  choose(null);
+  motion=cardMotion.play(stage,card(),cardIndex);
+  message('카드 움직임을 재생합니다.');
+}
+async function downloadMotion(){
+  if(!card().items.length)throw new Error('글자나 이미지를 올린 뒤 동영상을 내려받으세요.');
+  const number=cardIndex+1;
+  const data=structuredClone(card());
+  get('video').disabled=true;
+  try{
+    message('동영상에 넣을 글자와 사진을 준비합니다.');
+    const blob=await cardMotion.record(data,number-1,build,message);
+    if(!blob.size)throw new Error('동영상이 비어 있습니다.');
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='움직이는-카드뉴스-'+number+(blob.type.includes('mp4')?'.mp4':'.webm');
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    message(number+'장 동영상을 다운로드했습니다.');
+  }finally{get('video').disabled=false;}
+}
+
 function action(id,callback){
  get(id).onclick=async()=>{
   try {await callback();}
@@ -285,6 +318,8 @@ async function initialize(){
    history.length=0;get('undo').disabled=true;setDeck(blank());message('저장본을 삭제했습니다.');
  });
  action('png',exportPng);
+ action('motion',playMotion);
+ action('video',downloadMotion);
 }
 
 initialize().catch((error)=>message(error.message));

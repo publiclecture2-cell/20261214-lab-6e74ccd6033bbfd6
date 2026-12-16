@@ -20,7 +20,7 @@ MAX_IMAGE = 10 * 1024 * 1024
 AGE = 8 * 3600
 COOKIE = 'cosmos_admin'
 ASSET = re.compile(r'(?:seed-[1-4]\.png|[a-f0-9-]{36}\.(?:png|jpg|webp))')
-STATIC_FILES = {'editor.css': 'text/css', 'editor.js': 'application/javascript',
+STATIC_FILES = {'editor.css': 'text/css', 'editor.js': 'application/javascript', 'motion.js': 'application/javascript',
                 'html2canvas.min.js': 'application/javascript', 'seed.json': 'application/json'}
 IMAGE_TYPES = {'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp'}
 

@@ -4,7 +4,7 @@ const maxAge = 8 * 3600;
 const maxImage = 10 * 1024 * 1024;
 const types = {'image/png':'png','image/jpeg':'jpg','image/webp':'webp'};
 const assets = /^(seed-[1-4]\.png|[0-9a-f-]{36}\.(png|jpg|webp))$/;
-const client = new Set(['editor.css','editor.js','html2canvas.min.js','seed.json']);
+const client = new Set(['editor.css','editor.js','motion.js','html2canvas.min.js','seed.json']);
 const protectedHeaders = {'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY'};
 
 const hex = (data) => Array.from(new Uint8Array(data), (v) => v.toString(16).padStart(2,'0')).join('');
