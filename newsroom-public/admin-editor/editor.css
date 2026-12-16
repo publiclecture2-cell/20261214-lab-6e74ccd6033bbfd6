@@ -1,0 +1,33 @@
+:root{color:#192b25;background:#f2f4ef;font:16px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+header,main{max-width:1060px;margin:auto;padding:16px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px;border-bottom:1px solid #ced9cf}
+header h1{margin:0;flex:1;font-size:clamp(20px,4vw,34px)}
+a{color:#235a44}
+.document,.tools{background:#fff;padding:13px;border:1px solid #ced9cf;border-radius:8px}
+.document{display:grid;gap:8px;margin-bottom:15px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;align-items:start}
+label{display:grid;gap:4px}
+input,textarea,select,button{font:inherit;min-width:0}
+input,textarea,select{padding:5px}
+button,.button{display:inline-flex;align-items:center;justify-content:center;position:relative;background:#fff;color:#192b25;border:1px solid #9caf9e;border-radius:5px;padding:6px 9px;cursor:pointer}
+.button input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+button:disabled{opacity:.5;cursor:default}
+button[aria-current=true],#save,#png{background:#235a44;color:#fff}
+nav,.actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+fieldset{border:1px solid #ced9cf;margin:10px 0;padding:8px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#viewport{position:relative;width:100%;max-width:470px;aspect-ratio:4/5;overflow:hidden;background:#ddd}
+.card{position:relative;width:1080px;height:1350px;overflow:hidden;isolation:isolate}
+#canvas{position:absolute;transform-origin:top left}
+.item{position:absolute;line-height:1.19;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;touch-action:none;cursor:grab}
+.item.selected{outline:4px solid #007b53;z-index:20}
+.item img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.item.back img{object-fit:cover}
+.item.back{cursor:default}
+.grip{position:absolute;width:38px;height:38px;right:0;bottom:0;background:#007b53;border:2px solid white;cursor:nwse-resize;touch-action:none}
+#status{color:#235a44;min-height:1.4em}
+@media(max-width:750px){.workspace{grid-template-columns:1fr}}
+.item.back::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#f4f3df 0%,rgba(244,243,223,.88) 30%,rgba(244,243,223,.24) 55%,transparent 73%,rgba(10,29,23,.94) 100%);pointer-events:none}
+.item .grip{z-index:1}

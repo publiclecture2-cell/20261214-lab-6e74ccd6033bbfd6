@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동네일보 관리자 로그인</title>
+<style>
+body{background:#eef1ec;color:#192b25;font:17px system-ui,sans-serif;margin:0}main{max-width:360px;margin:12vh auto;padding:24px;background:white;border:1px solid #d0d8d0;border-radius:9px}h1{font-size:25px}label,input,button{display:block}input,button{box-sizing:border-box;width:100%;padding:9px;font:inherit;margin-top:8px}button{background:#235a44;color:white;border:0;border-radius:4px}a{color:#235a44}
+</style>
+<main><a href="/">동네일보 홈</a><h1>관리자 로그인</h1>
+<form method="post" action="/admin/login">
+<label for="password">관리자 비밀번호</label>
+<input type="password" id="password" name="password" autocomplete="current-password" required maxlength="120">
+<button type="submit">로그인</button></form></main></html>

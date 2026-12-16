@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카드뉴스 관리자 | 동네일보</title>
+<link rel="stylesheet" href="/admin-editor/editor.css">
+<header><a href="/">동네일보 홈</a><h1>카드뉴스 관리자</h1>
+<form method="post" action="/admin/logout"><button>로그아웃</button></form></header>
+<main>
+<section class="document" aria-label="카드뉴스 파일">
+  <label>기사 제목 <input id="article-title" maxlength="250"></label>
+  <label>원문 주소 <input id="article-url" type="url" maxlength="1000" placeholder="https://"></label>
+  <div class="actions">
+    <button id="load">따릉이 카드 불러오기</button><button id="new">빈 카드 4장</button>
+    <button id="undo" disabled>되돌리기</button><button id="save">저장</button><button id="delete">저장본 삭제</button>
+  </div>
+</section>
+<div class="workspace">
+ <section aria-label="카드 미리보기">
+   <div id="viewport"><div id="canvas" class="card"></div></div>
+   <nav id="pages" aria-label="카드 선택"></nav>
+   <div class="actions">
+     <button id="earlier">앞으로 이동</button><button id="later">뒤로 이동</button>
+     <button id="png">현재 카드 PNG 저장</button>
+   </div>
+ </section>
+ <section class="tools" aria-label="카드 편집 기능">
+   <label>카드 배경색 <input type="color" id="background"></label>
+   <div class="actions"><button id="text">글자 추가</button>
+      <label class="button">이미지 추가<input type="file" id="image" accept="image/png,image/jpeg,image/webp"></label>
+      <label class="button">합쳐진 카드 불러오기<input type="file" id="flattened" accept="image/png,image/jpeg,image/webp"></label>
+   </div>
+   <fieldset id="layer" disabled>
+     <legend>선택한 글자 또는 이미지</legend>
+     <label>문구 <textarea id="copy" rows="3" maxlength="2400"></textarea></label>
+     <div class="fields">
+       <label>글꼴 <select id="font"><option value="sans">고딕</option><option value="serif">명조</option><option value="mono">고정폭</option></select></label>
+       <label>크기 <input id="size" type="number" min="14" max="220"></label>
+       <label>글자색 <input id="color" type="color"></label>
+       <label>너비 <input id="width" type="number" min="40" max="1080"></label>
+       <label>높이 <input id="height" type="number" min="40" max="1350"></label>
+       <label>정렬 <select id="align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label>
+     </div>
+     <div class="actions">
+       <label class="button">이미지 교체<input type="file" id="replace" accept="image/png,image/jpeg,image/webp"></label>
+       <button id="remove">선택 상자 삭제</button>
+     </div>
+   </fieldset>
+   <p>1080×1350 피드 미리보기에서 상자를 끌어 이동하고, 모서리 손잡이로 크기를 조절하세요.</p>
+   <p>합쳐진 PNG 안의 글을 고치려면 원본 자료로 새 카드에 편집 가능한 글자 상자와 이미지를 다시 배치하세요.</p>
+   <p id="status" role="status"></p>
+   <details><summary>보관한 PNG</summary><div id="exports" class="actions"></div></details>
+ </section>
+</div>
+</main>
+<script defer src="/admin-editor/html2canvas.min.js"></script>
+<script defer src="/admin-editor/editor.js"></script>
+</html>

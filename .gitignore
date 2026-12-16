@@ -1,0 +1,12 @@
+.local-admin/
+.wrangler/
+__pycache__/
+.env
+.dev.vars
+*.sqlite3
+source-watch/new-items.jsonl
+source-watch/state.json
+source-watch/article-drafts/
+source-watch/planning-articles/
+source-watch/draft-status/
+source-watch/card-news/edits.json

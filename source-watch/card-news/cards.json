@@ -1,0 +1,253 @@
+[
+  {
+    "image": "background-1.png",
+    "boxes": [
+      {
+        "id": "kicker",
+        "text": "동네일보 · 서울 교통",
+        "x": 84,
+        "y": 136,
+        "width": 900,
+        "size": 46,
+        "color": "#143829",
+        "weight": 800,
+        "align": "left"
+      },
+      {
+        "id": "title",
+        "text": "따릉이 30일권",
+        "x": 82,
+        "y": 251,
+        "width": 920,
+        "size": 110,
+        "color": "#143829",
+        "weight": 800,
+        "align": "left"
+      },
+      {
+        "id": "key",
+        "text": "3천 원",
+        "x": 82,
+        "y": 530,
+        "width": 920,
+        "size": 105,
+        "color": "#143829",
+        "weight": 800,
+        "align": "left"
+      },
+      {
+        "id": "body",
+        "text": "기후동행패스를 쓰는\n서울시민의 할인 조건",
+        "x": 86,
+        "y": 696,
+        "width": 908,
+        "size": 55,
+        "color": "#143829",
+        "weight": 600,
+        "align": "left"
+      },
+      {
+        "id": "credit",
+        "text": "AI 삽화",
+        "x": 86,
+        "y": 1762,
+        "width": 900,
+        "size": 38,
+        "color": "#ffffff",
+        "weight": 600,
+        "align": "left"
+      }
+    ]
+  },
+  {
+    "image": "background-2.png",
+    "boxes": [
+      {
+        "id": "kicker",
+        "text": "2026년 12월 21일부터",
+        "x": 84,
+        "y": 136,
+        "width": 900,
+        "size": 46,
+        "color": "#143829",
+        "weight": 800,
+        "align": "left"
+      },
+      {
+        "id": "title",
+        "text": "따릉이 30일권",
+        "x": 82,
+        "y": 251,
+        "width": 920,
+        "size": 110,
+        "color": "#143829",
+        "weight": 800,
+        "align": "left"
+      },
+      {
+        "id": "key",
+        "text": "7천 원 → 3천 원",
+        "x": 82,
+        "y": 530,
+        "width": 920,
+        "size": 105,
+        "color": "#143829",
+        "weight": 800,
+        "align": "left"
+      },
+      {
+        "id": "body",
+        "text": "2시간권 기준\n티머니GO에서 구매",
+        "x": 86,
+        "y": 696,
+        "width": 908,
+        "size": 55,
+        "color": "#143829",
+        "weight": 600,
+        "align": "left"
+      },
+      {
+        "id": "credit",
+        "text": "AI 삽화",
+        "x": 86,
+        "y": 1762,
+        "width": 900,
+        "size": 38,
+        "color": "#ffffff",
+        "weight": 600,
+        "align": "left"
+      }
+    ]
+  },
+  {
+    "image": "background-3.png",
+    "boxes": [
+      {
+        "id": "kicker",
+        "text": "따릉이 할인 조건",
+        "x": 84,
+        "y": 136,
+        "width": 900,
+        "size": 46,
+        "color": "#143829",
+        "weight": 800,
+        "align": "left"
+      },
+      {
+        "id": "title",
+        "text": "다음 달부터",
+        "x": 82,
+        "y": 251,
+        "width": 920,
+        "size": 110,
+        "color": "#143829",
+        "weight": 800,
+        "align": "left"
+      },
+      {
+        "id": "key",
+        "text": "월 15회 이상",
+        "x": 82,
+        "y": 530,
+        "width": 920,
+        "size": 105,
+        "color": "#143829",
+        "weight": 800,
+        "align": "left"
+      },
+      {
+        "id": "body",
+        "text": "대중교통 이용 기준\n첫 구매 달은 횟수 조건 없음",
+        "x": 86,
+        "y": 696,
+        "width": 908,
+        "size": 55,
+        "color": "#143829",
+        "weight": 600,
+        "align": "left"
+      },
+      {
+        "id": "credit",
+        "text": "AI 삽화",
+        "x": 86,
+        "y": 1762,
+        "width": 900,
+        "size": 38,
+        "color": "#ffffff",
+        "weight": 600,
+        "align": "left"
+      }
+    ]
+  },
+  {
+    "image": "background-4.png",
+    "boxes": [
+      {
+        "id": "kicker",
+        "text": "2027년 1월 1일부터",
+        "x": 84,
+        "y": 136,
+        "width": 900,
+        "size": 46,
+        "color": "#143829",
+        "weight": 800,
+        "align": "left"
+      },
+      {
+        "id": "title",
+        "text": "제대군인 환급",
+        "x": 82,
+        "y": 251,
+        "width": 920,
+        "size": 110,
+        "color": "#143829",
+        "weight": 800,
+        "align": "left"
+      },
+      {
+        "id": "key",
+        "text": "최대 만 42세",
+        "x": 82,
+        "y": 530,
+        "width": 920,
+        "size": 105,
+        "color": "#143829",
+        "weight": 800,
+        "align": "left"
+      },
+      {
+        "id": "body",
+        "text": "복무기간에 따라 연령 연장\n12월 21일부터 신청",
+        "x": 86,
+        "y": 696,
+        "width": 908,
+        "size": 55,
+        "color": "#143829",
+        "weight": 600,
+        "align": "left"
+      },
+      {
+        "id": "credit",
+        "text": "AI 삽화",
+        "x": 86,
+        "y": 1810,
+        "width": 900,
+        "size": 38,
+        "color": "#ffffff",
+        "weight": 600,
+        "align": "left"
+      },
+      {
+        "id": "source",
+        "text": "원문 · 서울시 보도자료\n따릉이 정기권·제대군인 청년 할인 혜택,\n이제 기후동행패스에서도 누린다\nhttps://www.seoul.go.kr/news/news_report.do?nttNo=472292",
+        "x": 86,
+        "y": 1575,
+        "width": 900,
+        "size": 30,
+        "color": "#ffffff",
+        "weight": 600,
+        "align": "left"
+      }
+    ]
+  }
+]

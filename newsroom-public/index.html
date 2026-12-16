@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동네일보</title>
+<meta name="theme-color" content="#192b25">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<style>
+:root{color-scheme:light;--paper:#f6f4ee;--ink:#192b25;--muted:#4e6159;--line:#d5dcd2;--accent:#235a44}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+main{max-width:1024px;margin:auto;padding:26px 20px 60px}
+header{border-top:5px solid;padding:18px 0 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,8vw,70px);line-height:1.15;letter-spacing:-.07em}
+nav{display:flex;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 0}
+nav a{font-size:15px;font-weight:700;color:var(--accent)}
+section{padding:24px 0}
+h2{font-size:24px;margin-bottom:12px}
+h3{font-size:clamp(18px,4.4vw,24px);line-height:1.38}
+a{color:inherit;text-underline-offset:.2em;overflow-wrap:anywhere}
+a:hover{color:var(--accent)}
+ul{padding:0;margin:0;list-style:none}
+li{padding:14px 0;border-bottom:1px solid var(--line)}
+small,.empty{color:var(--muted);font-size:14px}
+img{display:block;width:100%;max-height:340px;object-fit:contain;margin:10px 0}
+</style>
+<main>
+<header>
+<h1>동네일보</h1>
+<nav aria-label="주 메뉴">
+  <a href="/" aria-current="page">홈</a>
+  <a href="/#sources">새로 확인한 원문</a>
+  <a href="/#features">기획기사</a>
+  <a href="/install.html">앱 설치 안내</a>
+</nav>
+</header>
+<section id="features"><h2>기획기사</h2><p class="empty">등록된 기획기사가 없습니다.</p></section>
+<section id="sources"><h2>새로 확인한 원문</h2><ul><li><a href="https://www.korea.kr/briefing/presidentView.do?newsId=148978164">이재명 대통령, 시진핑 중국 국가주석 회동 관련 성기홍 홍보소통수석 서면 브리핑</a><small>2026-12-16 · 청와대 브리핑<span data-original="https://www.korea.kr/briefing/presidentView.do?newsId=148978164"></span></small></li><li><a href="https://www.korea.kr/briefing/presidentView.do?newsId=148978142">G20 정상회의 성과 관련 위성락 국가안보실장 브리핑</a><small>2026-12-16 · 청와대 브리핑<span data-original="https://www.korea.kr/briefing/presidentView.do?newsId=148978142"></span></small></li></ul></section>
+</main>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(console.warn);</script>
+</html>

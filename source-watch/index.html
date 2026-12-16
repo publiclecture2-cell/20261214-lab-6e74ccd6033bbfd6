@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동네일보 뉴스룸</title>
+<style>
+:root{color-scheme:light;--paper:#f6f4ee;--ink:#192b25;--muted:#4e6159;--line:#d5dcd2;--accent:#235a44}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:36px 24px 64px}
+header{border-top:5px solid var(--ink);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,7vw,66px);line-height:1.12;letter-spacing:-.075em}
+h2{font-size:24px;letter-spacing:-.04em;margin-bottom:14px}
+h3{font-size:17px}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{color:var(--accent)}
+.schedule{border-left:3px solid var(--accent);padding-left:16px}
+.schedule strong{display:block;font-size:23px}
+small,dt,.empty,.schedule span{color:var(--muted);font-size:13px}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 28px}
+nav a{font-weight:650;font-size:14px}
+section{margin-bottom:30px;scroll-margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:12px;align-items:start}
+article,.log{background:#fffefa;border:1px solid var(--line);padding:17px;border-radius:8px}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.status{font-size:12px;font-weight:750;white-space:nowrap;border-radius:4px;padding:3px 6px}
+.ready{background:#dceee0;color:#235a38}.failed{background:#f9e4d8;color:#82371c}.pending{background:#ecece5}
+.reason{font-size:14px;color:#82371c;margin-top:10px}
+dl{margin:12px 0;display:grid;gap:4px;font-size:13px}
+dl div{display:flex;gap:8px;flex-wrap:wrap}dd{margin:0}
+summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--accent)}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+li:last-child{border-bottom:0}
+li small{display:block;margin-top:2px}
+.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:6px 0}
+button{font:inherit;font-size:14px;background:#235a44;color:white;border:0;border-radius:5px;padding:7px 11px;cursor:pointer}
+button:disabled{background:#597368;cursor:default}
+textarea{display:block;resize:vertical;min-height:65px;width:100%;margin:5px 0 9px;padding:8px;font:inherit}
+#direction-form{margin-bottom:12px}
+#direction-status,.job-status{font-size:14px;color:var(--muted)}
+</style>
+<main>
+<header>
+  <h1>동네일보 뉴스룸</h1>
+  <div class="schedule"><span>다음 확인 · 한국 시간</span><strong>%%NEXT%%</strong><span>매일 09:00~21:00 정각</span></div>
+</header>
+<nav aria-label="뉴스룸 메뉴">
+  <a href="/">동네일보 홈</a><a href="#drafts">기사 초안</a><a href="#planning">기획기사</a><a href="#new">새 글</a><a href="#social">소셜·블로그</a><a href="#releases">보도자료·공시</a><a href="/newsroom">새로고침</a>
+</nav>
+<section id="drafts"><h2>기사 초안</h2><div class="log" id="draft-list" aria-live="polite">%%DRAFTS%%</div></section>
+<section id="planning"><h2>기획기사</h2>
+<form id="direction-form" class="log">
+  <label for="direction">기획 방향</label>
+  <textarea id="direction" maxlength="2000" required></textarea>
+  <button type="submit">기획 방향 저장</button>
+  <span id="direction-status" role="status"></span>
+</form>
+<div class="log" id="planning-list" aria-live="polite"><p class="empty">기획기사 목록을 확인하는 중입니다.</p></div>
+</section>
+<section id="new"><h2>새 글 · %%COUNT%%건</h2><div class="log">%%NEW%%</div></section>
+<section id="social"><h2>소셜·블로그</h2><div class="grid">%%SOCIAL%%</div></section>
+<section id="releases"><h2>보도자료·공시</h2><div class="grid">%%RELEASES%%</div></section>
+</main>
+<script>
+const direction = document.getElementById('direction');
+const notice = document.getElementById('direction-status');
+let directionEdited = false;
+let previous;
+let busy = false;
+
+direction.addEventListener('input', () => { directionEdited = true; });
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function anchor(url, label) {
+  const node = element('a', label);
+  node.href = url;
+  return node;
+}
+
+async function submit(url, data) {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error);
+}
+
+document.getElementById('direction-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  try {
+    await submit('/api/planning/direction', {direction: direction.value});
+    directionEdited = false;
+    notice.textContent = '기획 방향을 저장했습니다.';
+    await refresh();
+  } catch (error) {
+    notice.textContent = error.message;
+  }
+});
+
+function renderList(target, rows, rowNode, empty) {
+  if (!rows.length) {
+    target.replaceChildren(element('p', empty, 'empty'));
+    return;
+  }
+  const list = document.createElement('ul');
+  rows.forEach((row) => list.append(rowNode(row)));
+  target.replaceChildren(list);
+}
+
+function draftRow(draft, info) {
+  const row = element('li', '');
+  row.append(anchor('/drafts/' + draft.id, draft.title), element('small', draft.published));
+  const job = info.jobs[draft.id];
+  const article = info.articles.find((entry) => entry.id === draft.id);
+  const active = job && ['queued', 'running'].includes(job.status);
+  const actions = element('div', '', 'actions');
+  if (article) {
+    actions.append(anchor('/planning/' + draft.id, '기획기사 읽기'));
+  } else {
+    const button = element('button', active ? '취재 중' : '이 기사 심층기획');
+    const message = element('span', active ? '취재 중' : job?.error || '', 'job-status');
+    button.disabled = Boolean(active);
+    button.addEventListener('click', async () => {
+      if (!info.direction) {
+        notice.textContent = '기획 방향을 먼저 저장해 주세요.';
+        direction.focus();
+        return;
+      }
+      button.disabled = true;
+      message.textContent = '취재 중';
+      try {
+        await submit('/api/planning/start', {id: draft.id});
+        await refresh();
+      } catch (error) {
+        button.disabled = false;
+        message.textContent = error.message;
+      }
+    });
+    actions.append(button, message);
+  }
+  row.append(actions);
+  return row;
+}
+
+async function refresh() {
+  if (busy) return;
+  busy = true;
+  try {
+    const responses = await Promise.all(['/api/drafts', '/api/planning'].map((url) => fetch(url)));
+    if (!responses.every((response) => response.ok)) return;
+    const [drafts, info] = await Promise.all(responses.map((response) => response.json()));
+    if (!directionEdited) direction.value = info.direction;
+    const signature = JSON.stringify([drafts, info]);
+    if (signature === previous) return;
+    previous = signature;
+    renderList(document.getElementById('draft-list'), drafts, (entry) => draftRow(entry, info), '저장된 초안이 없습니다.');
+    renderList(document.getElementById('planning-list'), info.articles, (entry) => {
+      const row = element('li', '');
+      row.append(anchor('/planning/' + entry.id, entry.title));
+      return row;
+    }, '저장된 기획기사가 없습니다.');
+    const byUrl = new Map(info.articles.map((entry) => [entry.original_url, entry.id]));
+    document.querySelectorAll('[data-original]').forEach((node) => {
+      const id = byUrl.get(node.dataset.original);
+      if (id) node.replaceChildren(document.createTextNode(' · '), anchor('/planning/' + id, '기획기사'));
+    });
+  } catch (error) {
+    console.debug('뉴스룸 갱신 대기', error);
+  } finally {
+    busy = false;
+  }
+}
+refresh();
+setInterval(refresh, 4000);
+</script>
+</html>

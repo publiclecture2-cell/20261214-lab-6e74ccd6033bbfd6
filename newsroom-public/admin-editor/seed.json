@@ -1,0 +1,343 @@
+{
+  "title": "따릉이 30일권 3천 원, 다음 달엔 대중교통 15회 조건",
+  "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=472292",
+  "cards": [
+    {
+      "id": "card1",
+      "background": "#f4f3df",
+      "items": [
+        {
+          "id": "photo",
+          "kind": "image",
+          "asset": "seed-1.png",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "cover": true
+        },
+        {
+          "id": "kicker",
+          "kind": "text",
+          "x": 84,
+          "y": 64,
+          "w": 900,
+          "text": "동네일보 · 서울 교통",
+          "font": "sans",
+          "size": 35,
+          "color": "#143829",
+          "weight": 800,
+          "align": "left"
+        },
+        {
+          "id": "title",
+          "kind": "text",
+          "x": 82,
+          "y": 167,
+          "w": 920,
+          "text": "따릉이 30일권",
+          "font": "sans",
+          "size": 85,
+          "color": "#143829",
+          "weight": 800,
+          "align": "left"
+        },
+        {
+          "id": "key",
+          "kind": "text",
+          "x": 82,
+          "y": 370,
+          "w": 920,
+          "text": "3천 원",
+          "font": "sans",
+          "size": 81,
+          "color": "#143829",
+          "weight": 800,
+          "align": "left"
+        },
+        {
+          "id": "body",
+          "kind": "text",
+          "x": 86,
+          "y": 520,
+          "w": 908,
+          "text": "기후동행패스를 쓰는\n서울시민의 할인 조건",
+          "font": "sans",
+          "size": 42,
+          "color": "#143829",
+          "weight": 600,
+          "align": "left"
+        },
+        {
+          "id": "credit",
+          "kind": "text",
+          "x": 86,
+          "y": 1258,
+          "w": 900,
+          "text": "AI 삽화",
+          "font": "sans",
+          "size": 29,
+          "color": "#ffffff",
+          "weight": 600,
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "id": "card2",
+      "background": "#f4f3df",
+      "items": [
+        {
+          "id": "photo",
+          "kind": "image",
+          "asset": "seed-2.png",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "cover": true
+        },
+        {
+          "id": "kicker",
+          "kind": "text",
+          "x": 84,
+          "y": 64,
+          "w": 900,
+          "text": "2026년 12월 21일부터",
+          "font": "sans",
+          "size": 35,
+          "color": "#143829",
+          "weight": 800,
+          "align": "left"
+        },
+        {
+          "id": "title",
+          "kind": "text",
+          "x": 82,
+          "y": 167,
+          "w": 920,
+          "text": "따릉이 30일권",
+          "font": "sans",
+          "size": 85,
+          "color": "#143829",
+          "weight": 800,
+          "align": "left"
+        },
+        {
+          "id": "key",
+          "kind": "text",
+          "x": 82,
+          "y": 370,
+          "w": 920,
+          "text": "7천 원 → 3천 원",
+          "font": "sans",
+          "size": 81,
+          "color": "#143829",
+          "weight": 800,
+          "align": "left"
+        },
+        {
+          "id": "body",
+          "kind": "text",
+          "x": 103,
+          "y": 545,
+          "w": 881,
+          "text": "한 번에 최대 2시간\n티머니GO에서 구매",
+          "font": "sans",
+          "size": 42,
+          "color": "#225943",
+          "weight": 800,
+          "align": "left"
+        },
+        {
+          "id": "credit",
+          "kind": "text",
+          "x": 86,
+          "y": 1258,
+          "w": 900,
+          "text": "AI 삽화",
+          "font": "sans",
+          "size": 29,
+          "color": "#ffffff",
+          "weight": 600,
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "id": "card3",
+      "background": "#f4f3df",
+      "items": [
+        {
+          "id": "photo",
+          "kind": "image",
+          "asset": "seed-3.png",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "cover": true
+        },
+        {
+          "id": "kicker",
+          "kind": "text",
+          "x": 84,
+          "y": 64,
+          "w": 900,
+          "text": "따릉이 할인 조건",
+          "font": "sans",
+          "size": 35,
+          "color": "#143829",
+          "weight": 800,
+          "align": "left"
+        },
+        {
+          "id": "title",
+          "kind": "text",
+          "x": 82,
+          "y": 167,
+          "w": 920,
+          "text": "다음 달부터",
+          "font": "sans",
+          "size": 85,
+          "color": "#143829",
+          "weight": 800,
+          "align": "left"
+        },
+        {
+          "id": "key",
+          "kind": "text",
+          "x": 82,
+          "y": 370,
+          "w": 920,
+          "text": "월 15회 이상",
+          "font": "sans",
+          "size": 81,
+          "color": "#143829",
+          "weight": 800,
+          "align": "left"
+        },
+        {
+          "id": "body",
+          "kind": "text",
+          "x": 86,
+          "y": 520,
+          "w": 908,
+          "text": "대중교통 이용 기준\n첫 구매 달은 횟수 조건 없음",
+          "font": "sans",
+          "size": 42,
+          "color": "#143829",
+          "weight": 600,
+          "align": "left"
+        },
+        {
+          "id": "credit",
+          "kind": "text",
+          "x": 86,
+          "y": 1258,
+          "w": 900,
+          "text": "AI 삽화",
+          "font": "sans",
+          "size": 29,
+          "color": "#ffffff",
+          "weight": 600,
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "id": "card4",
+      "background": "#f4f3df",
+      "items": [
+        {
+          "id": "photo",
+          "kind": "image",
+          "asset": "seed-4.png",
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "cover": true
+        },
+        {
+          "id": "kicker",
+          "kind": "text",
+          "x": 84,
+          "y": 64,
+          "w": 900,
+          "text": "2027년 1월 1일부터",
+          "font": "sans",
+          "size": 35,
+          "color": "#143829",
+          "weight": 800,
+          "align": "left"
+        },
+        {
+          "id": "title",
+          "kind": "text",
+          "x": 82,
+          "y": 167,
+          "w": 920,
+          "text": "제대군인 환급",
+          "font": "sans",
+          "size": 85,
+          "color": "#143829",
+          "weight": 800,
+          "align": "left"
+        },
+        {
+          "id": "key",
+          "kind": "text",
+          "x": 82,
+          "y": 370,
+          "w": 920,
+          "text": "최대 만 42세",
+          "font": "sans",
+          "size": 81,
+          "color": "#143829",
+          "weight": 800,
+          "align": "left"
+        },
+        {
+          "id": "body",
+          "kind": "text",
+          "x": 86,
+          "y": 520,
+          "w": 908,
+          "text": "복무기간에 따라 연령 연장\n12월 21일부터 신청",
+          "font": "sans",
+          "size": 42,
+          "color": "#143829",
+          "weight": 600,
+          "align": "left"
+        },
+        {
+          "id": "credit",
+          "kind": "text",
+          "x": 86,
+          "y": 1258,
+          "w": 900,
+          "text": "AI 삽화",
+          "font": "sans",
+          "size": 29,
+          "color": "#ffffff",
+          "weight": 600,
+          "align": "left"
+        },
+        {
+          "id": "source",
+          "kind": "text",
+          "x": 86,
+          "y": 1075,
+          "w": 900,
+          "text": "원문 · 서울시 보도자료\n따릉이 정기권·제대군인 청년 할인 혜택,\n이제 기후동행패스에서도 누린다\nhttps://www.seoul.go.kr/news/news_report.do?nttNo=472292",
+          "font": "sans",
+          "size": 23,
+          "color": "#ffffff",
+          "weight": 600,
+          "align": "left"
+        }
+      ]
+    }
+  ]
+}

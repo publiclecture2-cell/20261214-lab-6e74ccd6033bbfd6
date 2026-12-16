@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#192b25">
+<title>동네일보 앱 설치 안내</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<style>
+:root{color-scheme:light;--paper:#f6f4ee;--ink:#192b25;--muted:#4e6159;--line:#d5dcd2;--accent:#235a44}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:24px 20px 56px}
+header{border-top:5px solid;padding:18px 0 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,8vw,56px);line-height:1.16;letter-spacing:-.06em}
+h2{font-size:24px}
+a{color:var(--accent);text-underline-offset:.2em}
+.intro{margin:8px 0 18px}
+.open{display:inline-flex;align-items:center;min-height:46px;border-radius:6px;padding:8px 16px;color:#fff;background:var(--accent);font-weight:700;text-decoration:none}
+.qr{margin:22px 0;padding:16px;background:#fffefa;border:1px solid var(--line);border-radius:8px}
+.qr img{display:block;width:min(100%,220px);height:auto;margin:auto}
+.qr figcaption{text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(278px,100%),1fr));gap:12px;margin-top:20px}
+section{padding:16px;border:1px solid var(--line);border-radius:8px;background:#fffefa}
+ol{padding-left:24px;margin:8px 0}
+li + li{margin-top:5px}
+small{color:var(--muted)}
+</style>
+<main>
+<header><h1>동네일보 앱 설치 안내</h1></header>
+<p class="intro">휴대전화 홈 화면에 동네일보를 추가하세요.</p>
+<a class="open" href="https://cosmos.gltr-ous.us/">앱 열기</a>
+<figure class="qr">
+  <!-- QR_START -->
+  <img src="/install-qr.png" width="480" height="480" alt="동네일보 설치 안내 QR 코드">
+  <figcaption><a href="https://cosmos.gltr-ous.us/install.html">공개 설치 안내 주소</a></figcaption>
+  <!-- QR_END -->
+</figure>
+<div class="steps">
+  <section>
+    <h2>아이폰</h2>
+    <ol>
+      <li><strong>Safari</strong>에서 동네일보 홈페이지를 엽니다.</li>
+      <li><strong>공유</strong>를 누른 뒤 <strong>홈 화면에 추가</strong>를 선택합니다.</li>
+      <li><strong>웹 앱으로 열기</strong>를 켜고 <strong>추가</strong>를 누릅니다.</li>
+    </ol>
+    <small><a href="https://support.apple.com/guide/iphone/iphea86e5236/ios">Apple 설치 안내</a></small>
+  </section>
+  <section>
+    <h2>안드로이드</h2>
+    <ol>
+      <li><strong>Chrome</strong>에서 동네일보 홈페이지를 엽니다.</li>
+      <li><strong>더보기</strong> → <strong>설치 및 바로가기 만들기</strong> → <strong>설치</strong>를 누릅니다.</li>
+      <li>화면에 표시되는 안내를 따릅니다.</li>
+    </ol>
+    <small><a href="https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&amp;hl=ko">Chrome 설치 안내</a></small>
+  </section>
+</div>
+</main>
+</html>

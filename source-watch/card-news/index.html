@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>따릉이 할인 카드뉴스 | 동네일보</title>
+<link rel="stylesheet" href="/card-news/editor.css">
+<main>
+<header><a href="/">동네일보</a><h1>따릉이 할인 카드뉴스</h1></header>
+<div class="workspace">
+  <section class="viewer" aria-label="카드 미리보기">
+    <div id="viewport"><div id="card" class="card"></div></div>
+    <nav aria-label="카드 넘기기">
+      <button id="prev" type="button">← 이전</button>
+      <output id="page-number" aria-live="polite"></output>
+      <button id="next" type="button">다음 →</button>
+    </nav>
+  </section>
+  <aside aria-label="카드 편집">
+    <div class="toolbar">
+      <button id="mode" type="button" aria-pressed="false">편집</button>
+      <button id="undo" type="button" disabled>되돌리기</button>
+      <button id="reset" type="button">처음 배치</button>
+      <button id="save" type="button">저장</button>
+      <button id="download" type="button">PNG 다운로드</button>
+    </div>
+    <fieldset id="style" disabled>
+      <legend>선택한 글자 상자</legend>
+      <label>글자 크기 <input id="size" type="number" min="18" max="200" step="1"></label>
+      <label>색상 <input id="color" type="color"></label>
+      <label>굵기 <select id="weight"><option value="400">보통</option><option value="600">중간</option><option value="800">굵게</option></select></label>
+      <label>정렬 <select id="align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label>
+    </fieldset>
+    <p id="status" role="status"></p>
+    <p>편집을 켠 뒤 글자를 누르세요. 상자 가장자리를 끌면 이동하고, 오른쪽 아래 손잡이를 끌면 너비가 바뀝니다.</p>
+    <p><a href="https://www.seoul.go.kr/news/news_report.do?nttNo=472292">서울시 보도자료 원문</a></p>
+  </aside>
+</div>
+</main>
+<script defer src="/card-news/html2canvas.min.js"></script>
+<script defer src="/card-news/editor.js"></script>
+</html>
